@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The backend is used for sign-in only (the built-in auth users): no custom tables, migrations, RPCs or `supabase.from(...)` queries. Why: app data will live in the owner's AWS stack (DynamoDB behind Lambdas) in later milestones.
+- Only the publishable key may appear in app code; never a service-role key. Why: it bypasses all access rules.
+- React component files are `PascalCase.tsx`; hooks, utils and route files keep their own conventions (`useAuth.ts`, route file names from the router). Why: one findable name per component.
+- No real-looking personal data in code or sample data: use `user@example.com`-style placeholders. Why: the repo will be shared publicly.
